@@ -1,0 +1,7 @@
+venv/
+data/
+__pycache__/
+.pytest_cache/
+eval_results.csv
+eval_report.md
+*.pyc

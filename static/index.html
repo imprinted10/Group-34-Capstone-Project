@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents Intelligence System</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<!-- ============ home ============ -->
+<div id="home" class="home" hidden>
+  <header class="home-top">
+    <div class="brand"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C4 5.5 7 4 12 6c5-2 8-0.5 8-0.5V18s-3-1.5-8 0.5C7 16.5 4 18 4 18z"/><path d="M12 6v12.5"/></svg></span><span class="brand-name">Documents Intelligence System</span></div>
+    <button type="button" id="themeBtn2" class="icon-btn" aria-label="Switch theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+    </button>
+  </header>
+  <main class="home-main">
+    <h1 class="home-title">Your workspaces</h1>
+    <p class="home-sub">One workspace per project or subject. Open one to add sources, ask questions and keep notes. Everything stays on this device.</p>
+    <div id="wsGrid" class="ws-grid"></div>
+  </main>
+</div>
+
+<!-- ============ app ============ -->
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C4 5.5 7 4 12 6c5-2 8-0.5 8-0.5V18s-3-1.5-8 0.5C7 16.5 4 18 4 18z"/><path d="M12 6v12.5"/></svg></span>
+      <span class="brand-name">Documents Intelligence System</span>
+    </div>
+    <div class="top-mid">
+      <button type="button" id="homeBtn" class="btn btn-outline btn-sm">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        Home
+      </button>
+      <span id="wsTitle" class="ws-title"></span>
+      <span id="modelPill" class="pill pill-plain"></span>
+    </div>
+    <div class="top-right">
+      <span id="privacyPill" class="pill pill-tint">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span id="privacyText">Private, on this device</span>
+      </span>
+      <button type="button" id="themeBtn" class="icon-btn" aria-label="Switch theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="panels">
+    <!-- sources -->
+    <section class="panel sources" aria-labelledby="srcTitle">
+      <div class="panel-head">
+        <h2 id="srcTitle">Sources</h2>
+        <span id="srcCount" class="muted small"></span>
+      </div>
+      <input id="fileInput" type="file" accept=".pdf,.txt,.md" multiple hidden>
+      <button type="button" id="addBtn" class="btn btn-dashed">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Add PDF or text
+      </button>
+      <p id="uploadStatus" class="small muted status" role="status" aria-live="polite"></p>
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="srcSearch" type="text" placeholder="Search your sources" aria-label="Search your sources">
+      </label>
+      <div id="srcList" class="src-list"></div>
+      <div class="note-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <span>Files stay in this workspace's private folder on your device.</span>
+      </div>
+    </section>
+
+    <!-- chat -->
+    <section class="panel chat" aria-labelledby="chatTitle">
+      <div class="panel-head">
+        <h2 id="chatTitle">Chat</h2>
+      </div>
+      <div id="messages" class="messages" aria-live="polite">
+        <p id="emptyChat" class="empty">Upload a document, then ask a question. Answers use only the sources you have ticked.</p>
+      </div>
+      <form id="askForm" class="composer">
+        <input id="askInput" type="text" placeholder="Ask about your selected sources" aria-label="Ask a question" maxlength="2000" autocomplete="off">
+        <button type="submit" id="sendBtn" class="send" aria-label="Send question">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </form>
+      <p class="small muted center">Answers use only the sources you have selected.</p>
+    </section>
+
+    <!-- studio -->
+    <section class="panel studio" aria-labelledby="studioTitle">
+      <h2 id="studioTitle">Studio</h2>
+      <div class="card-plain">
+        <div class="panel-head"><h3>Saved notes</h3><span id="noteCount" class="muted small"></span></div>
+        <div id="noteList" class="note-list"></div>
+      </div>
+      <div class="stack">
+        <h3>Study tools</h3>
+        <button type="button" id="summaryBtn" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 13h6M9 17h6"/></svg>
+          Summarise selected sources
+        </button>
+        <button type="button" id="graphBtn" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.7M8.3 13l7.4 3.7"/></svg>
+          Explore knowledge graph
+        </button>
+      </div>
+      <div class="stack stack-end">
+        <button type="button" id="exportBtn" class="btn btn-primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+          Download workspace data (PDF)
+        </button>
+        <span class="small muted center">Your saved notes and knowledge graph</span>
+        <button type="button" id="deleteBtn" class="btn btn-outline btn-muted">Delete workspace data</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ knowledge graph viewer ============ -->
+<div id="graphModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="graphTitle">
+  <div class="modal-card">
+    <div class="panel-head">
+      <div>
+        <h2 id="graphTitle">Knowledge graph</h2>
+        <span id="graphStats" class="small muted"></span>
+      </div>
+      <button type="button" id="graphClose" class="icon-btn" aria-label="Close knowledge graph">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="graph-body">
+      <svg id="graphSvg" class="graph-svg" viewBox="0 0 800 560" role="img" aria-label="Map of key concepts and how they connect"></svg>
+      <aside id="graphSide" class="graph-side" aria-live="polite"></aside>
+    </div>
+    <p class="small muted">Bigger circles appear in more passages. A line means two concepts appear together. Drag to rearrange, click a concept to see where it is used.</p>
+  </div>
+</div>
+
+</body>
+</html>

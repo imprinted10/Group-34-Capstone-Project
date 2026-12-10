@@ -1,0 +1,194 @@
+[
+ {
+  "type": "exact",
+  "question": "What is scaled dot-product attention?",
+  "contains": [
+   "scaled dot-product"
+  ]
+ },
+ {
+  "type": "exact",
+  "question": "What is the training objective of dense passage retrieval?",
+  "contains": [
+   "in-batch",
+   "negative log"
+  ]
+ },
+ {
+  "type": "exact",
+  "question": "What do the k1 and b parameters control in BM25?",
+  "contains": [
+   "k1"
+  ]
+ },
+ {
+  "type": "exact",
+  "question": "How does reciprocal rank fusion combine rankings?",
+  "contains": [
+   "reciprocal rank fusion"
+  ]
+ },
+ {
+  "type": "exact",
+  "question": "What are the RAG-Sequence and RAG-Token models?",
+  "contains": [
+   "rag-sequence",
+   "rag-token"
+  ]
+ },
+ {
+  "type": "exact",
+  "question": "What metrics does RAGAS use?",
+  "contains": [
+   "faithfulness"
+  ]
+ },
+ {
+  "type": "exact",
+  "question": "Which algorithm does GraphRAG use to detect communities?",
+  "contains": [
+   "leiden"
+  ]
+ },
+ {
+  "type": "exact",
+  "question": "Which dataset is used to evaluate passage re-ranking with BERT?",
+  "contains": [
+   "ms marco",
+   "msmarco"
+  ]
+ },
+ {
+  "type": "exact",
+  "question": "What are the Naive, Advanced and Modular RAG paradigms?",
+  "contains": [
+   "naive rag",
+   "advanced rag",
+   "modular rag"
+  ]
+ },
+ {
+  "type": "paraphrase",
+  "question": "How can a model look at different kinds of information at once in the same layer?",
+  "contains": [
+   "multi-head",
+   "representation subspaces"
+  ]
+ },
+ {
+  "type": "paraphrase",
+  "question": "Why do language models do worse when the answer sits in the centre of a long input?",
+  "contains": [
+   "middle of",
+   "u-shaped",
+   "beginning or end"
+  ]
+ },
+ {
+  "type": "paraphrase",
+  "question": "How does a system find relevant passages using two separate neural encoders?",
+  "contains": [
+   "dual-encoder",
+   "dense passage",
+   "two independent"
+  ]
+ },
+ {
+  "type": "paraphrase",
+  "question": "What stops a very frequent word from dominating a keyword score?",
+  "contains": [
+   "saturation",
+   "term frequency"
+  ]
+ },
+ {
+  "type": "paraphrase",
+  "question": "How can answer quality be judged without human-written reference answers?",
+  "contains": [
+   "reference-free",
+   "without relying on",
+   "ground truth"
+  ]
+ },
+ {
+  "type": "paraphrase",
+  "question": "How are text embedding models pre-trained before fine-tuning?",
+  "contains": [
+   "retromae",
+   "pre-train"
+  ]
+ },
+ {
+  "type": "paraphrase",
+  "question": "How can a model answer questions about a whole collection of documents instead of one passage?",
+  "contains": [
+   "global",
+   "community summar"
+  ]
+ },
+ {
+  "type": "paraphrase",
+  "question": "What combines a language model's built-in knowledge with an external document store?",
+  "contains": [
+   "non-parametric",
+   "parametric memory"
+  ]
+ },
+ {
+  "type": "broad",
+  "question": "What are the limitations of RAG?",
+  "contains": [
+   "panacea",
+   "limitation"
+  ]
+ },
+ {
+  "type": "broad",
+  "question": "How does retrieval reduce hallucination in language models?",
+  "contains": [
+   "hallucinat"
+  ]
+ },
+ {
+  "type": "broad",
+  "question": "Why is a second-stage re-ranker useful after the first retrieval?",
+  "contains": [
+   "re-rank",
+   "rerank"
+  ]
+ },
+ {
+  "type": "broad",
+  "question": "How do knowledge graphs help retrieval-augmented generation?",
+  "contains": [
+   "knowledge graph",
+   "graph"
+  ]
+ },
+ {
+  "type": "broad",
+  "question": "What is the difference between keyword search and semantic search?",
+  "contains": [
+   "bm25",
+   "dense"
+  ]
+ },
+ {
+  "type": "broad",
+  "question": "How is the quality of a RAG system measured?",
+  "contains": [
+   "evaluat",
+   "faithfulness",
+   "recall"
+  ]
+ },
+ {
+  "type": "broad",
+  "question": "What are the main steps in a RAG pipeline?",
+  "contains": [
+   "chunk",
+   "retriev",
+   "generat"
+  ]
+ }
+]
